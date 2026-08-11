@@ -21,8 +21,8 @@ function Header({ totalCount, completedCount }) {
         </div>
         <div className="flex items-center gap-4 mt-4 sm:mt-0">
           <div className="flex items-center gap-2">
-            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-              <span className="text-blue-600 font-semibold">{totalCount}</span>
+            <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
+              <span className="text-primary-600 font-semibold">{totalCount}</span>
             </div>
             <span className="text-sm text-gray-600">전체</span>
           </div>

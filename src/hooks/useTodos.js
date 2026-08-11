@@ -10,7 +10,7 @@ function useTodos() {
 
   const addTodo = (text) => {
     const newTodo = {
-      id: Date.now(),
+      id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`,
       text,
       completed: false,
       createdAt: new Date().toISOString()

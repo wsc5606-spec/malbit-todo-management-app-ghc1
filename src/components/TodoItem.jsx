@@ -27,13 +27,13 @@ function TodoItem({ todo, onToggle, onUpdate, onDelete }) {
   }
 
   return (
-    <div className="group flex items-center gap-3 p-3 hover:bg-gray-50 rounded-lg transition-colors">
+    <div className="group flex items-center gap-3 p-3 hover:bg-gray-50 rounded-lg transition-colors animate-in">
       <button
         onClick={onToggle}
         className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${
           todo.completed
-            ? 'bg-blue-500 border-blue-500'
-            : 'border-gray-300 hover:border-blue-400'
+            ? 'bg-primary-500 border-primary-500'
+            : 'border-gray-300 hover:border-primary-400'
         }`}
       >
         {todo.completed && <Check size={14} className="text-white" />}
@@ -46,7 +46,7 @@ function TodoItem({ todo, onToggle, onUpdate, onDelete }) {
           onKeyDown={handleKeyDown}
           onBlur={finishEditing}
           autoFocus
-          className="flex-1 px-2 py-1 border border-blue-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+          className="flex-1 px-2 py-1 border border-primary-400 rounded-md focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none"
         />
       ) : (
         <span
@@ -63,7 +63,7 @@ function TodoItem({ todo, onToggle, onUpdate, onDelete }) {
         <>
           <button
             onClick={startEditing}
-            className="opacity-0 group-hover:opacity-100 p-2 text-gray-400 hover:text-blue-500 hover:bg-blue-50 rounded-lg transition-all"
+            className="opacity-0 group-hover:opacity-100 p-2 text-gray-400 hover:text-primary-500 hover:bg-primary-50 rounded-lg transition-all"
             aria-label="할일 수정"
           >
             <Pencil size={18} />

@@ -40,7 +40,7 @@ function App() {
           )}
         </div>
         <footer className="mt-12 text-center text-sm text-gray-500">
-          © 2024 SimpleTask. 모든 권리 보유.
+          © {new Date().getFullYear()} SimpleTask. 모든 권리 보유.
         </footer>
       </div>
     </div>

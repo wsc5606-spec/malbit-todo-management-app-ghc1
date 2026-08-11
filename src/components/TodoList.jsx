@@ -30,7 +30,7 @@ function TodoList({
                 onClick={() => onFilterChange(key)}
                 className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
                   filter === key
-                    ? 'bg-white text-blue-600 font-medium shadow-sm'
+                    ? 'bg-white text-primary-600 font-medium shadow-sm'
                     : 'text-gray-600 hover:text-gray-900'
                 }`}
               >

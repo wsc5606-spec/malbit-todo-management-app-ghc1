@@ -3,7 +3,9 @@ const STORAGE_KEY = 'simpletask-todos'
 export const loadTodos = () => {
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
-    return saved ? JSON.parse(saved) : []
+    if (!saved) return []
+    const parsed = JSON.parse(saved)
+    return Array.isArray(parsed) ? parsed : []
   } catch (error) {
     console.error('할일 목록 로드 실패:', error)
     return []

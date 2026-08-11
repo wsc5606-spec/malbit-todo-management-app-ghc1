@@ -20,11 +20,11 @@ function TodoInput({ onAddTodo }) {
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
           placeholder="새로운 할일을 입력하세요"
-          className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+          className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
         />
         <button
           type="submit"
-          className="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors flex items-center gap-2 font-medium"
+          className="px-6 py-3 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors flex items-center gap-2 font-medium"
         >
           <Plus size={20} />
           <span className="hidden sm:inline">추가</span>
