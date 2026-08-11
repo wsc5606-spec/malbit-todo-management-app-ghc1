@@ -6,7 +6,7 @@ import EmptyState from './components/EmptyState'
 import useTodos from './hooks/useTodos'
 
 function App() {
-  const { todos, addTodo, toggleTodo, updateTodo, deleteTodo, clearCompleted } = useTodos()
+  const { todos, syncState, addTodo, toggleTodo, updateTodo, deleteTodo, clearCompleted } = useTodos()
   const [filter, setFilter] = useState('all')
 
   const totalCount = todos.length
@@ -21,7 +21,7 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-2xl mx-auto px-4 py-6">
-        <Header totalCount={totalCount} completedCount={completedCount} />
+        <Header totalCount={totalCount} completedCount={completedCount} syncState={syncState} />
         <div className="space-y-6 mt-8">
           <TodoInput onAddTodo={addTodo} />
           {todos.length > 0 ? (
