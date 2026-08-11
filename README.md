@@ -36,8 +36,15 @@ npm run preview
 - **React 18** - UI 라이브러리
 - **Vite** - 빌드 도구
 - **Tailwind CSS** - 스타일링
-- **React Router** - 라우팅
 - **Lucide React** - 아이콘
+
+## ✨ 주요 기능
+
+- 할일 추가 / 완료 체크 / 삭제
+- 더블클릭(또는 연필 아이콘)으로 할일 인라인 수정
+- 전체 / 진행중 / 완료 필터링
+- 완료된 할일 일괄 삭제
+- localStorage 자동 저장
 
 ## 📄 라이선스
 

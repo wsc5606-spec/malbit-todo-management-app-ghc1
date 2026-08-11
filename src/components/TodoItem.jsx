@@ -1,7 +1,31 @@
-import React from 'react'
-import { Trash2, Check } from 'lucide-react'
+import React, { useState } from 'react'
+import { Trash2, Check, Pencil } from 'lucide-react'
 
-function TodoItem({ todo, onToggle, onDelete }) {
+function TodoItem({ todo, onToggle, onUpdate, onDelete }) {
+  const [isEditing, setIsEditing] = useState(false)
+  const [editValue, setEditValue] = useState(todo.text)
+
+  const startEditing = () => {
+    setEditValue(todo.text)
+    setIsEditing(true)
+  }
+
+  const finishEditing = () => {
+    const trimmed = editValue.trim()
+    if (trimmed && trimmed !== todo.text) {
+      onUpdate(trimmed)
+    }
+    setIsEditing(false)
+  }
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      finishEditing()
+    } else if (e.key === 'Escape') {
+      setIsEditing(false)
+    }
+  }
+
   return (
     <div className="group flex items-center gap-3 p-3 hover:bg-gray-50 rounded-lg transition-colors">
       <button
@@ -14,19 +38,45 @@ function TodoItem({ todo, onToggle, onDelete }) {
       >
         {todo.completed && <Check size={14} className="text-white" />}
       </button>
-      <span
-        className={`flex-1 text-gray-800 transition-all ${
-          todo.completed ? 'line-through text-gray-500' : ''
-        }`}
-      >
-        {todo.text}
-      </span>
-      <button
-        onClick={onDelete}
-        className="opacity-0 group-hover:opacity-100 p-2 text-red-500 hover:bg-red-50 rounded-lg transition-all"
-      >
-        <Trash2 size={18} />
-      </button>
+      {isEditing ? (
+        <input
+          type="text"
+          value={editValue}
+          onChange={(e) => setEditValue(e.target.value)}
+          onKeyDown={handleKeyDown}
+          onBlur={finishEditing}
+          autoFocus
+          className="flex-1 px-2 py-1 border border-blue-400 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+        />
+      ) : (
+        <span
+          onDoubleClick={startEditing}
+          className={`flex-1 text-gray-800 cursor-pointer transition-all ${
+            todo.completed ? 'line-through text-gray-500' : ''
+          }`}
+          title="더블클릭하여 수정"
+        >
+          {todo.text}
+        </span>
+      )}
+      {!isEditing && (
+        <>
+          <button
+            onClick={startEditing}
+            className="opacity-0 group-hover:opacity-100 p-2 text-gray-400 hover:text-blue-500 hover:bg-blue-50 rounded-lg transition-all"
+            aria-label="할일 수정"
+          >
+            <Pencil size={18} />
+          </button>
+          <button
+            onClick={onDelete}
+            className="opacity-0 group-hover:opacity-100 p-2 text-red-500 hover:bg-red-50 rounded-lg transition-all"
+            aria-label="할일 삭제"
+          >
+            <Trash2 size={18} />
+          </button>
+        </>
+      )}
     </div>
   )
 }

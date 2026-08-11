@@ -24,11 +24,21 @@ function useTodos() {
     ))
   }
 
+  const updateTodo = (id, text) => {
+    setTodos(todos.map(todo =>
+      todo.id === id ? { ...todo, text } : todo
+    ))
+  }
+
   const deleteTodo = (id) => {
     setTodos(todos.filter(todo => todo.id !== id))
   }
 
-  return { todos, addTodo, toggleTodo, deleteTodo }
+  const clearCompleted = () => {
+    setTodos(todos.filter(todo => !todo.completed))
+  }
+
+  return { todos, addTodo, toggleTodo, updateTodo, deleteTodo, clearCompleted }
 }
 
 export default useTodos

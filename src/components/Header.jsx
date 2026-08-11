@@ -1,5 +1,5 @@
 import React from 'react'
-import { Calendar, CheckCircle2 } from 'lucide-react'
+import { Calendar } from 'lucide-react'
 
 function Header({ totalCount, completedCount }) {
   const today = new Date().toLocaleDateString('ko-KR', {

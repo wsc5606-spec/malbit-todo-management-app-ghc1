@@ -12,12 +12,6 @@ function TodoInput({ onAddTodo }) {
     }
   }
 
-  const handleKeyPress = (e) => {
-    if (e.key === 'Enter') {
-      handleSubmit(e)
-    }
-  }
-
   return (
     <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-sm p-4">
       <div className="flex gap-3">
@@ -25,7 +19,6 @@ function TodoInput({ onAddTodo }) {
           type="text"
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
-          onKeyPress={handleKeyPress}
           placeholder="새로운 할일을 입력하세요"
           className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
         />
